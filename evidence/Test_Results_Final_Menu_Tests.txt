@@ -1,0 +1,195 @@
+MedFlow test results (Final testing: every menu with every role)
+Final Tester: Joshua Andrei B. Balingit
+Run on November 30, 2026 with: java -cp out medflow.FinalMenuTests
+
+MEDFLOW FINAL MENU TESTS: every menu, every role, valid and invalid input
+Cases: 179 (each group works on its own copy of the data folder)
+
+PASS    1  reception Main menu                          Login screen lists only reception menu items; admin items hidden
+PASS    2  reception Main menu                          Invalid menu choice 9
+PASS    3  reception Main menu                          Invalid menu choice letters 'abc'
+PASS    4  reception Register a patient                 Valid details, save, do not create a visit
+PASS    5  reception Register a patient                 Blank last name rejected
+PASS    6  reception Register a patient                 Name with digits rejected
+PASS    7  reception Register a patient                 Impossible date 2000-02-30 rejected
+PASS    8  reception Register a patient                 Future birthdate rejected
+PASS    9  reception Register a patient                 Wrong date format 05/05/1999 rejected
+PASS   10  reception Register a patient                 Sex X rejected
+PASS   11  reception Register a patient                 Contact number with 4 digits rejected
+PASS   12  reception Register a patient                 Answer N at Save: nothing saved
+PASS   13  reception Register a patient                 Possible duplicate of P0001 is detected
+PASS   14  reception Create a visit and queue number    Valid walk-in, FM, regular (P0001)
+PASS   15  reception Create a visit and queue number    Valid priority lane visit (P0004, senior)
+PASS   16  reception Create a visit and queue number    Create by name search (Reyes)
+PASS   17  reception Create a visit and queue number    Unknown patient P9999
+PASS   18  reception Create a visit and queue number    Bad ID format 'ABC'
+PASS   19  reception Create a visit and queue number    Blank reason rejected
+PASS   20  reception Create a visit and queue number    Child (P0008, age 2) in Internal Medicine is refused, then Pediatrics
+PASS   21  reception Create a visit and queue number    Invalid visit type 9
+PASS   22  reception Visit status board and tracking    Status board shows counts
+PASS   23  reception Visit status board and tracking    Track one visit V0001 (outcome note hidden from reception)
+PASS   24  reception Visit status board and tracking    Track visit with bad ID 'V1'
+PASS   25  reception Visit status board and tracking    Track unknown visit V9999
+PASS   26  reception Visit status board and tracking    Track all visits of patient P0001
+PASS   27  reception Appointments and follow-ups        Upcoming appointments list
+PASS   28  reception Appointments and follow-ups        Missed appointments list
+PASS   29  reception Appointments and follow-ups        Book a valid appointment
+PASS   30  reception Appointments and follow-ups        Past date rejected
+PASS   31  reception Appointments and follow-ups        Time outside clinic hours (18:00) rejected
+PASS   32  reception Appointments and follow-ups        Answer N at booking: nothing booked
+PASS   33  reception Appointments and follow-ups        Appointments of a patient (P0001)
+PASS   34  reception Appointments and follow-ups        Cancel appointment A0007
+PASS   35  reception Appointments and follow-ups        Cancel with bad appointment ID
+PASS   36  reception Appointments and follow-ups        Reschedule A0006 to a valid slot
+PASS   37  reception Appointments and follow-ups        Today's appointments and check-in (answer N)
+PASS   38  reception Appointments and follow-ups        Invalid submenu choice 12
+PASS   39  reception Search patients and visits         Search by patient ID P0003
+PASS   40  reception Search patients and visits         Unknown patient ID P0999
+PASS   41  reception Search patients and visits         Search by name 'Dela'
+PASS   42  reception Search patients and visits         Search by part of a name 'ruz' (linear search)
+PASS   43  reception Search patients and visits         Name with no match 'Zzz'
+PASS   44  reception Search patients and visits         All patients sorted by name
+PASS   45  reception Search patients and visits         Visit by visit ID V0003
+PASS   46  reception Search patients and visits         Visits by queue number FM-001
+PASS   47  reception Search patients and visits         Bad queue number 'FM1'
+PASS   48  reception View a patient record              View record P0001 (reception sees demographics only)
+PASS   49  reception View a patient record              Unknown patient P8888
+PASS   50  nurse     Main menu                          Nurse menu shows only queue, status board, search, view record
+PASS   51  nurse     Call patients / manage the queue   Open the Family Medicine queue
+PASS   52  nurse     Call patients / manage the queue   Call next patient in Family Medicine
+PASS   53  nurse     Call patients / manage the queue   Patient missing moves to the back
+PASS   54  nurse     Call patients / manage the queue   Call next again, then start consultation
+PASS   55  nurse     Call patients / manage the queue   Start consultation with nobody called (Internal Medicine)
+PASS   56  nurse     Call patients / manage the queue   Call next in an empty line (Pediatrics)
+PASS   57  nurse     Call patients / manage the queue   Invalid queue choice 7
+PASS   58  nurse     Call patients / manage the queue   Cancel a visit, answer N
+PASS   59  nurse     Visit status board and tracking    Status board
+PASS   60  nurse     Visit status board and tracking    Nurse (clinical-notes permission) sees the outcome note of V0001
+PASS   61  nurse     Search patients and visits         Search by name 'Garcia'
+PASS   62  nurse     Search patients and visits         Invalid name 'G@rcia'
+PASS   63  nurse     View a patient record              Nurse sees no clinical notes? view P0003
+PASS   64  doctor    Main menu                          Doctor menu has consultations, clinical notes, version history
+PASS   65  doctor    Consultations: record the outcome  List consultations in progress
+PASS   66  doctor    Consultations: record the outcome  Choose 0 outcome (back): patient stays
+PASS   67  doctor    Consultations: record the outcome  Empty outcome note rejected
+PASS   68  doctor    Consultations: record the outcome  Invalid outcome choice 9
+PASS   69  doctor    Consultations: record the outcome  Save outcome Treated
+PASS   70  doctor    Call patients / manage the queue   Doctor calls next in Internal Medicine
+PASS   71  doctor    Visit status board and tracking    Doctor sees the outcome note of V0001
+PASS   72  doctor    Update clinical notes (allergies, history) Update allergies of P0002 and save
+PASS   73  doctor    Update clinical notes (allergies, history) Save N: nothing changed
+PASS   74  doctor    Update clinical notes (allergies, history) Overlong or unsafe text rejected
+PASS   75  doctor    Update clinical notes (allergies, history) Unknown patient P7777
+PASS   76  doctor    Version history of a record        History of P0002 shows the change
+PASS   77  doctor    Version history of a record        Patient with no changes (P0005)
+PASS   78  doctor    View a patient record              Doctor sees allergies of P0001
+PASS   79  doctor    Search patients and visits         Search visits by queue number FM-001
+PASS   80  records   Main menu                          Records menu items
+PASS   81  records   Correct patient details            Correct the address of P0009 and save
+PASS   82  records   Correct patient details            Invalid contact number rejected
+PASS   83  records   Correct patient details            Invalid birthdate (future) rejected
+PASS   84  records   Correct patient details            Save N: nothing changed
+PASS   85  records   Correct patient details            Unknown patient P6666
+PASS   86  records   Version history of a record        History of P0009 shows the correction
+PASS   87  records   Version history of a record        View saved version 1 in full
+PASS   88  records   Version history of a record        Undo the latest change
+PASS   89  records   Review possible duplicate records  List pending duplicate flags
+PASS   90  records   Search patients and visits         Records staff search by name
+PASS   91  records   View a patient record              Records staff view record P0003
+PASS   92  admin     Main menu                          Admin menu
+PASS   93  admin     Daily report and export            Report for 2026-11-17
+PASS   94  admin     Daily report and export            Report with Enter = today
+PASS   95  admin     Daily report and export            Future date rejected
+PASS   96  admin     Daily report and export            Wrong date format 17/11/2026
+PASS   97  admin     Daily report and export            Export as .txt
+PASS   98  admin     Daily report and export            Export as .csv
+PASS   99  admin     Daily report and export            Show visits with one status
+PASS  100  admin     View the audit log                 Latest 25 entries
+PASS  101  admin     View the audit log                 Entries by user doctor
+PASS  102  admin     View the audit log                 Entries about record P0009
+PASS  103  admin     View the audit log                 Bad record ID 'ZZZ'
+PASS  104  admin     View the audit log                 Action contains 'LOGIN'
+PASS  105  admin     View the audit log                 Action text too short 'ab'
+PASS  106  admin     View the audit log                 All entries
+PASS  107  admin     Manage user accounts               List users, answer N
+PASS  108  admin     Manage user accounts               Add a valid account
+PASS  109  admin     Manage user accounts               Duplicate username rejected
+PASS  110  admin     Manage user accounts               Weak password rejected
+PASS  111  admin     Manage user accounts               Invalid role 9
+PASS  112  admin     Visit status board and tracking    Admin tracks visit V0002
+PASS  113  admin     Search patients and visits         Admin searches all patients
+PASS  114  admin     View a patient record              Admin views record P0004
+PASS  115  reception Register a patient                 Name with apostrophe, address with commas
+PASS  116  reception Register a patient                 Name of 200 letters rejected
+PASS  117  reception Register a patient                 Name with spaces only rejected
+PASS  118  reception Register a patient                 Contact number not starting with 09 (08171234567)
+PASS  119  reception Register a patient                 Birthdate 1890-01-01 (age 136)
+PASS  120  reception Register a patient                 Newborn born today (age 0) is registered
+PASS  121  reception Register a patient                 Lowercase sex 'f' and lowercase 'y' accepted
+PASS  122  reception Search patients and visits         Lowercase patient ID p0001
+PASS  123  reception Search patients and visits         Patient ID with spaces ' P0001 '
+PASS  124  reception Search patients and visits         Find the apostrophe name O'Brien
+PASS  125  reception Appointments and follow-ups        Time 16:30 accepted (last slot)
+PASS  126  reception Appointments and follow-ups        Time 16:31 rejected
+PASS  127  reception Appointments and follow-ups        Time 07:59 rejected
+PASS  128  reception Appointments and follow-ups        Book 1: same slot 10:00 on 2026-12-17
+PASS  129  reception Appointments and follow-ups        Book 2: same slot
+PASS  130  reception Appointments and follow-ups        Book 3: same slot
+PASS  131  reception Appointments and follow-ups        Book 4: same slot (capacity reached)
+PASS  132  reception Appointments and follow-ups        Book same patient twice in the same slot
+PASS  133  reception Appointments and follow-ups        Child (P0008) booked into Internal Medicine
+PASS  134  admin     Manage user accounts               Password with a comma is rejected (rule)
+PASS  135  admin     Manage user accounts               Add a valid new account
+PASS  136  admin     Manage user accounts               Add account with 300-char username
+PASS  137  admin     Visit status board and tracking    Track visit id lowercase v0001
+PASS  138  clerk9    Main menu                          Login with the new new account works
+PASS  139  records   View a patient record              Record with quotes and comma in address survives save and reload (second session)
+PASS  140  reception Create a visit and queue number    Regular visit for P0001 (FM)
+PASS  141  reception Create a visit and queue number    Second active visit for the same patient is refused
+PASS  142  reception Create a visit and queue number    Regular visit for P0002 (FM)
+PASS  143  reception Create a visit and queue number    Priority visit for P0004 (FM)
+PASS  144  reception Visit status board and tracking    Board shows 3 waiting in Family Medicine
+PASS  145  nurse     Call patients / manage the queue   Queue shows the priority patient first (position 1)
+PASS  146  nurse     Call patients / manage the queue   Call next calls the priority patient (Santos) first
+PASS  147  nurse     Call patients / manage the queue   Call next, then patient missing: moved to the back of the line
+PASS  148  nurse     Call patients / manage the queue   Call next then start consultation
+PASS  149  nurse     Call patients / manage the queue   Start consultation again with nobody called
+PASS  150  doctor    Consultations: record the outcome  Follow-up outcome needs a note and is saved
+PASS  151  doctor    Consultations: record the outcome  No consultation is left after the outcome is saved
+PASS  152  reception Appointments and follow-ups        Follow-up waiting to be booked is listed
+PASS  153  reception Visit status board and tracking    Track all visits of P0004
+PASS  154  admin     View the audit log                 Audit log shows the outcome and call actions
+PASS  155  admin     Daily report and export            Today's report counts the visits of today
+PASS  156  reception Search patients and visits         Bad patient ID 'P99' is refused
+PASS  157  reception Search patients and visits         Invalid sub-menu choice 9
+PASS  158  reception View a patient record              Bad patient ID 'abc' is refused
+PASS  159  reception Visit status board and tracking    Invalid sub-menu choice 7
+PASS  160  nurse     Search patients and visits         Invalid sub-menu choice 9
+PASS  161  nurse     Search patients and visits         Search by patient ID P0001
+PASS  162  nurse     View a patient record              Unknown patient P9999
+PASS  163  nurse     View a patient record              Bad patient ID 'abc' is refused
+PASS  164  nurse     Call patients / manage the queue   Invalid service number 9
+PASS  165  nurse     Visit status board and tracking    Status board opens
+PASS  166  doctor    Call patients / manage the queue   Invalid service number 9
+PASS  167  doctor    Visit status board and tracking    Bad visit ID 'V1' is refused, then V0001 works
+PASS  168  doctor    Search patients and visits         Bad queue number 'FM1' is refused
+PASS  169  doctor    Consultations: record the outcome  Nobody in consultation (fresh data): clear message
+PASS  170  records   Search patients and visits         Bad patient ID 'P99' is refused
+PASS  171  records   Search patients and visits         Name with no match 'Zzz'
+PASS  172  records   View a patient record              Clinical notes are hidden for Records Staff
+PASS  173  records   Review possible duplicate records  No pending flags on the fresh data
+PASS  174  records   Main menu                          Invalid main menu choice 9
+PASS  175  admin     Search patients and visits         Bad patient ID 'abc' is refused
+PASS  176  admin     Search patients and visits         Name with no match 'Zzz'
+PASS  177  admin     View a patient record              Clinical notes are hidden for the Administrator
+PASS  178  admin     View a patient record              Unknown patient P9999
+PASS  179  admin     Visit status board and tracking    Status board opens
+
+reception   79 cases,  79 passed
+nurse       25 cases,  25 passed
+doctor      22 cases,  22 passed
+records     18 cases,  18 passed
+admin       34 cases,  34 passed
+clerk9       1 cases,   1 passed
+
+All 179 final menu tests passed.
