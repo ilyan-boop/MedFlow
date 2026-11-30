@@ -101,6 +101,7 @@ java -cp out medflow.Main
 java -cp out medflow.MedFlowTests
 java -cp out medflow.Milestone5Tests
 java -cp out medflow.Milestone6Tests
+java -cp out medflow.FinalMenuTests
 java -cp out medflow.ComplexityRuns
 ```
 Requires JDK 17 or newer (built and tested on JDK 21).
@@ -136,6 +137,7 @@ src/medflow/exception/         InvalidInputException, AccessDeniedException
 test/medflow/MedFlowTests.java     199 test cases for Milestones 1 to 4
 test/medflow/Milestone5Tests.java   81 test cases for Milestone 5 and the hand-coded queue
 test/medflow/Milestone6Tests.java   87 test cases for Milestone 6 (sorting, searching, k-way merge, reports)
+test/medflow/FinalMenuTests.java   179 final menu tests of every menu with every role (runs the Final*Tests files)
 test/medflow/ComplexityRuns.java    time complexity test runs with growing sample data
 data/                          users, patients, duplicate flags, visits, appointments, record versions, audit log (.csv)
 evidence/                      screenshots, test results, time complexity results, sample runs, sample reports,
